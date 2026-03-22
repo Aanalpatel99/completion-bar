@@ -81,7 +81,7 @@ export function CompletionCard({ pct }) {
   ]
   const idx = Math.min(4, Math.floor(pct / 25))
   return (
-    <div style={{ padding: '0 20px 16px' }}>
+    <div className="comp-card-wrap" style={{ padding: '0 20px 16px' }}>
       <div style={{
         background: 'white', borderRadius: 24, overflow: 'hidden',
         boxShadow: '0 2px 20px rgba(160,140,220,0.12)',
@@ -122,7 +122,7 @@ export function CompletionCard({ pct }) {
 
 export function QuoteCard({ quoteIdx, onNext }) {
   return (
-    <div style={{ padding: '0 20px 16px' }}>
+    <div className="quote-card-wrap" style={{ padding: '0 20px 16px' }}>
       <div style={{
         background: 'white', borderRadius: '16px 16px 4px 4px', padding: '20px 22px',
         position: 'relative', boxShadow: '0 2px 16px rgba(160,140,220,0.1)',
