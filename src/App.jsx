@@ -20,9 +20,7 @@ function SidebarNav({ active, onChange }) {
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
   return (
     <nav className="sidebar-nav">
-      <div className="sidebar-brand">
-        completion <em>bar</em>
-      </div>
+      <div className="sidebar-brand">completion <em>bar</em></div>
       {NAV.map(item => (
         <button
           key={item.id}
@@ -33,9 +31,7 @@ function SidebarNav({ active, onChange }) {
           {item.label}
         </button>
       ))}
-      <div className="sidebar-footer">
-        {today} · your daily ritual 🌸
-      </div>
+      <div className="sidebar-footer">{today}<br />your daily ritual 🌸</div>
     </nav>
   )
 }
@@ -44,77 +40,59 @@ function AppInner() {
   const [tab, setTab] = useState('home')
   const store = useStore()
   const { state, completion, setMood, setQuoteIdx } = store
-
   const handleNextQuote = () => setQuoteIdx((state.quoteIdx + 1) % QUOTES.length)
 
   return (
     <div className="app-shell">
       <Background />
-
-      {/* Desktop sidebar */}
       <SidebarNav active={tab} onChange={setTab} />
 
-      {/* Main scroll area */}
-      <div className="layout-inner">
+      <div className="main-area">
 
-        <div className="masthead-wrap">
+        {/* ── Header ── */}
+        <div className="header-area">
           <Masthead />
         </div>
 
-        <div className="mood-wrap">
-          <MoodPicker mood={state.mood} onMood={setMood} />
-        </div>
+        {/* ── Mood picker ── */}
+        <MoodPicker mood={state.mood} onMood={setMood} />
 
-        <div className="comp-quote-row">
+        {/* ── Completion + Quote ── */}
+        <div className="comp-quote-row" style={{ padding: '0 16px', marginBottom: 8 }}>
           <CompletionCard pct={completion} />
           <QuoteCard quoteIdx={state.quoteIdx} onNext={handleNextQuote} />
         </div>
 
-        {/* Mobile-only pill nav */}
+        {/* ── Mobile pill nav ── */}
         <div className="pill-nav-wrap" style={{
-          gap: 7, padding: '4px 20px 16px',
-          overflowX: 'auto', scrollbarWidth: 'none',
+          gap: 7, padding: '4px 16px 14px', overflowX: 'auto', scrollbarWidth: 'none',
         }}>
           {NAV.map(p => (
             <button key={p.id} onClick={() => setTab(p.id)} style={{
               flexShrink: 0, padding: '8px 18px', borderRadius: 24,
               fontSize: 12, fontWeight: 500, cursor: 'pointer',
-              fontFamily: "'DM Sans', sans-serif", letterSpacing: '0.2px',
-              transition: 'all 0.2s',
+              fontFamily: "'DM Sans', sans-serif", transition: 'all 0.2s',
               background: tab === p.id ? 'var(--text)' : 'rgba(255,255,255,0.55)',
-              color:      tab === p.id ? 'white'       : 'var(--muted)',
-              border:     tab === p.id ? '1px solid var(--text)' : '1px solid rgba(196,181,253,0.4)',
-              boxShadow:  tab === p.id ? '0 4px 14px rgba(30,18,48,0.18)' : 'none',
-              transform:  tab === p.id ? 'translateY(-2px)' : 'none',
+              color:     tab === p.id ? 'white'      : 'var(--muted)',
+              border:    tab === p.id ? '1px solid var(--text)' : '1px solid rgba(196,181,253,0.4)',
+              boxShadow: tab === p.id ? '0 4px 14px rgba(30,18,48,0.18)' : 'none',
+              transform: tab === p.id ? 'translateY(-2px)' : 'none',
             }}>
               {p.icon} {p.label}
             </button>
           ))}
         </div>
 
-        {/* Tab content */}
-        <div className="tab-content" style={{ animation: 'rise 0.3s ease' }}>
-          {tab === 'home' && (
-            <div className="content-grid">
-              <HomeTab state={state} toggleTodo={store.toggleTodo} setWater={store.setWater} />
-            </div>
-          )}
-          {tab === 'tasks' && (
-            <TasksTab state={state} addTodo={store.addTodo} toggleTodo={store.toggleTodo} deleteTodo={store.deleteTodo} />
-          )}
-          {tab === 'health' && (
-            <div className="content-grid">
-              <HealthTab state={state} setWater={store.setWater} addFood={store.addFood} deleteFood={store.deleteFood} logSSE={store.logSSE} />
-            </div>
-          )}
-          {tab === 'analysis' && (
-            <AnalysisTab state={state} addAnalysis={store.addAnalysis} deleteAnalysis={store.deleteAnalysis} />
-          )}
+        {/* ── Tab content ── */}
+        <div className="tab-section" key={tab} style={{ animation: 'rise 0.3s ease' }}>
+          {tab === 'home'     && <HomeTab     state={state} toggleTodo={store.toggleTodo} setWater={store.setWater} />}
+          {tab === 'tasks'    && <TasksTab    state={state} addTodo={store.addTodo} toggleTodo={store.toggleTodo} deleteTodo={store.deleteTodo} />}
+          {tab === 'health'   && <HealthTab   state={state} setWater={store.setWater} addFood={store.addFood} deleteFood={store.deleteFood} logSSE={store.logSSE} />}
+          {tab === 'analysis' && <AnalysisTab state={state} addAnalysis={store.addAnalysis} deleteAnalysis={store.deleteAnalysis} />}
         </div>
 
       </div>
 
-      {/* Mobile bottom nav */}
       <div className="bottom-nav-wrap">
         <BottomNav active={tab} onChange={setTab} />
       </div>
@@ -123,9 +101,5 @@ function AppInner() {
 }
 
 export default function App() {
-  return (
-    <ToastProvider>
-      <AppInner />
-    </ToastProvider>
-  )
+  return <ToastProvider><AppInner /></ToastProvider>
 }
